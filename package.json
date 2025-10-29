@@ -3,20 +3,20 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "build": "next build",
-    "dev": "next dev --turbo",
-    "start": "next start",
+    "build": "node init && next build",
+    "dev": "node init && next dev --turbo",
+    "start": "node init && next start",
     "postinstall": "fumadocs-mdx",
     "lint": "eslint . --ignore-path .gitignore",
     "format": "prettier --check --ignore-path .gitignore .",
     "format:fix": "prettier --write --ignore-path .gitignore .",
-    "build:docs": "node ./scripts/generate-docs.mjs"
+    "build:docs": "node init && node ./scripts/generate-docs.mjs"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "fumadocs-core": "15.6.2",
+    "fumadocs-core": "16.0.5",
     "fumadocs-mdx": "11.6.10",
     "fumadocs-twoslash": "^3.1.4",
     "fumadocs-ui": "15.6.2",
