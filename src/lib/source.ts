@@ -1,9 +1,17 @@
-import { docs } from '@/.source';
-import { loader } from 'fumadocs-core/source';
+import { getCollection } from 'astro:content';
+import { llms, loader } from 'fumadocs-core/source';
+import { toFumadocsSource } from '@fumadocs/astro/source';
+import { docsRoute } from './shared';
 
-// `loader()` also assign a URL to your pages
-// See https://fumadocs.vercel.app/docs/headless/source-api for more info
-export const source = loader({
-  baseUrl: '/projects',
-  source: docs.toFumadocsSource(),
+export const source = loader(
+  toFumadocsSource(await getCollection('docs'), await getCollection('meta')),
+  {
+    baseUrl: docsRoute,
+  },
+);
+
+export const docsLlms = llms(source, {
+  renderPage: async (page) => `# ${page.data.title} (${page.url})
+
+${await page.data.getText('processed')}`,
 });
